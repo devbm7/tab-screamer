@@ -1,0 +1,42 @@
+{
+    "name": "Tab Screamer",
+    "description": "Plays a scary sound when a new tab is opened",
+    "version": "0.1",
+    "manifest_version": 3,
+    "action": {
+        "default_icon": {
+            "16": "assets/scary-16.png",
+            "24": "assets/scary-24.png",
+            "32": "assets/scary-32.png"
+        },
+        "default_title": "Tab Screamer Extension",
+        "default_popup": "popup.html"
+    },
+    "icons": {
+        "16": "assets/scary-16.png",
+        "48": "assets/scary-48.png",
+        "128": "assets/scary-128.png"
+    },
+    "permissions": ["tabs", "storage", "scripting"],
+    "host_permissions": ["<all_urls>"],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content.js"],
+            "run_at": "document_idle"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": ["sounds/*"],
+            "matches": ["<all_urls>"]
+        },
+        {
+            "resources": ["assets/*"],
+            "matches": ["<all_urls>"]
+        }
+    ]
+}
